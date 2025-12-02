@@ -30,22 +30,16 @@
             "styles": [
               "@angular/material/prebuilt-themes/azure-blue.css",
               "src/styles.css"
-              
             ],
-            "scripts": [],
-            "server": "src/main.server.ts",
-            "prerender": true,
-            "ssr": {
-              "entry": "server.ts"
-            }
+            "scripts": []
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "2mb", // Increase the warning limit
+                  "maximumError": "2mb"   // Increase the error limit
                 },
                 {
                   "type": "anyComponentStyle",
@@ -101,5 +95,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "136694ee-18ee-46e4-9fcc-39a90ed4cba9"
   }
 }

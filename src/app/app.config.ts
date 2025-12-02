@@ -21,7 +21,7 @@ export const appConfig: ApplicationConfig = {
       JwtModule.forRoot({
         config: {
           tokenGetter: tokenGetter,
-          allowedDomains: ['localhost:8080'],
+          allowedDomains: ['https://tf-finanzas-eazb.onrender.com'],
           disallowedRoutes: ['http://localhost:8080/login/forget'],
         },
       })
