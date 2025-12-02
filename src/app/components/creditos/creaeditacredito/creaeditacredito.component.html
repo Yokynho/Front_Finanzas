@@ -1,0 +1,188 @@
+<div class="modal-backdrop">
+	<div class="modal-content credit-modal">
+		<h2 class="text-2xl font-bold text-gray-800">Crear Crédito para Simulación</h2>
+		    <p class="text-sm text-gray-500 mt-1">Simula el plan de pagos (Metodo Frances) para tu Credito Mivivienda.</p>
+		<form  [formGroup]="form">
+
+			<mat-form-field class="full-width" *ngIf="edicion">
+        	<mat-label>ID</mat-label>
+        	<input matInput formControlName="hcodigo" />
+      		</mat-form-field>
+
+
+			
+			<div *ngIf="!edicion" class="bg-white p-5 py-4 rounded-xl shadow-lg border border-gray-100">
+
+  <!-- Título -->
+  			<h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2 ">
+    
+				Información de la Entidad Financiera
+			</h3>
+
+  <!-- Contenedor de datos -->
+			<div class="space-y-3 text-gray-700 text-sm">
+
+				<div class="flex justify-between border-b pb-2">
+				<span class="font-medium">Entidad:</span>
+				<span>{{ entity?.nombre_entidad }}</span>
+				</div>
+
+				<div class="flex justify-between border-b pb-2">
+				<span class="font-medium">Tasa:</span>
+				<span class="text-green-700 font-semibold">{{ entity?.tasa_base }}%</span>
+				</div>
+
+				<div class="flex justify-between border-b pb-2">
+				<span class="font-medium">Tipo de Tasa:</span>
+				<span>{{ entity?.tipo_tasa }}</span>
+				</div>
+
+				<div class="flex justify-between border-b pb-2">
+				<span class="font-medium">Plazo Máximo:</span>
+				<span>{{ entity?.plazo_maximo }} años</span>
+				</div>
+
+				<div class="flex justify-between border-b pb-2">
+				<span class="font-medium">Periodo de Gracia Máximo:</span>
+				<span>{{ entity?.periodoGraciaMax }} meses</span>
+				</div>
+
+				<div class="flex justify-between">
+				<span class="font-medium">Cuota Inicial Mínima:</span>
+				<span class="font-semibold text-blue-600">
+					{{ entity?.cuota_inicial_minima }}%
+				</span>
+				</div>
+
+			</div>
+
+			</div>
+
+
+			<div class="bg-white p-5 py-4 rounded-xl shadow-lg border border-gray-100">
+
+
+			<div>
+            <label class="text-sm font-medium text-gray-700">Elija su Inmueble</label>
+            <mat-error *ngIf="form.get('hinmueble')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <select formControlName="hinmueble"
+					(change)="onInmuebleSelected($event)"
+					class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm">
+			<option value="" disabled selected>Seleccione</option>
+			<option *ngFor="let e of listaInmuebles" [value]="e.idInmuebles">
+				{{ e.descripcion }}
+			</option>
+			</select>
+          </div>
+
+
+			
+
+
+			<div>
+              <label class="text-sm font-medium text-gray-700">Monto</label>
+              <input type="number" maxlength="8" formControlName="hmonto" [readonly]="!!selectedInmueble"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm
+                       focus:outline-none focus:ring-2 focus:ring-gray-500" />
+                       
+                       
+            </div>
+
+
+
+			<div>
+              <label class="text-sm font-medium text-gray-700">Cuota Inicial (en %)</label>
+			  <mat-error *ngIf="form.get('hcuotainicial')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <input type="number" maxlength="8" formControlName="hcuotainicial"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm
+                       focus:outline-none focus:ring-2 focus:ring-gray-500" />
+                       <mat-error *ngIf="form.get('hcuotainicial')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Numero inválido...
+            </mat-error>
+            <mat-error *ngIf="form.get('hcuotainicial')?.hasError('min')" class="font-sans text-sm font-medium text-red-700">
+            La cuota inicial minima es de 7.5%...
+            </mat-error>
+                       
+            </div>
+
+
+			<div>
+              <label class="text-sm font-medium text-gray-700">Plazo (años)</label>
+			  <mat-error *ngIf="form.get('hplazo')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <input type="number" maxlength="8" formControlName="hplazo"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm
+                       focus:outline-none focus:ring-2 focus:ring-gray-500" />
+                       <mat-error *ngIf="form.get('hplazo')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Solo números enteros...
+            </mat-error>
+			<mat-error *ngIf="form.get('hplazo')?.hasError('min')" class="font-sans text-sm font-medium text-red-700">
+            5 años es lo mínimo...
+            </mat-error>
+			<mat-error *ngIf="form.get('hplazo')?.hasError('max')" class="font-sans text-sm font-medium text-red-700">
+            No puede ser mayor al plazo maximo de la entidad financiera...
+            </mat-error>
+            </div>
+
+			
+			
+
+
+
+		  <div>
+			<label class="text-sm font-medium text-gray-700">Tipo Periodo de Gracia</label>
+			<mat-error *ngIf="form.get('htipoperiodogracia')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+			<select formControlName="htipoperiodogracia"
+				(change)="onTipoPeriodoChange($any($event.target).value)"
+				class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm">
+
+				<option value="" disabled selected>Seleccione</option>
+				<option *ngFor="let e of listaTiposPeriodos" [value]="e.value">
+				{{ e.viewValue }}
+				</option>
+			</select>
+			</div>
+
+			<div>
+			<label class="text-sm font-medium text-gray-700">Periodo de Gracia</label>
+			<input
+				type="number"
+				formControlName="hperiodogracia"
+				[readonly]="isSinPG"
+				class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm
+					focus:outline-none focus:ring-2 focus:ring-gray-500" />
+					<mat-error *ngIf="form.get('hperiodogracia')?.hasError('max')" class="font-sans text-sm font-medium text-red-700">
+            El periodo no puede ser mayor al de la entidad financiera...
+            </mat-error>
+			</div>
+
+
+
+			
+
+			</div>
+
+			
+
+			<div class="flex gap-3">
+              <button (click)="onClose()"
+                    class="mt-5 tracking-wide font-semibold bg-red-400 text-white w-full py-4 rounded-lg hover:bg-red-600 
+                          transition-all duration-300 ease-in-out flex items-center justify-center">
+                    Cancelar
+                  </button>
+                <button (click)="onSubmit()"  ngSkipHydration
+                    class="mt-5 tracking-wide font-semibold bg-red-400 text-white w-full py-4 rounded-lg hover:bg-red-600 
+                          transition-all duration-300 ease-in-out flex items-center justify-center">
+                    Registrar
+                  </button>
+        </div>
+		</form>
+	</div>
+</div>

@@ -1,0 +1,29 @@
+/* Modal backdrop overlay for crear/editar entidades */
+.modal-backdrop {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.45);
+	z-index: 2000;
+}
+
+.modal-content {
+	background: #fff;
+	padding: 20px;
+	border-radius: 8px;
+	width: 720px;
+	max-width: calc(100% - 32px);
+	max-height: 90vh;
+	overflow-y: auto;
+	box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+	z-index: 2100;
+}
+
+.full-width { width: 100%; }
+
+@media (max-width: 600px) {
+	.modal-content { width: 95%; padding: 12px; }
+}
+

@@ -1,0 +1,232 @@
+
+<!--<button mat-raised-button color="primary" (click)="openModal()">Registrar Usuario</button>
+-->
+<!-- Modal Popup -->
+<div class="modal-backdrop" >
+  <div class="modal-content">
+    <h2 *ngIf="!edicion" class="text-2xl font-bold font-sans text-gray-800 py-4">Registro de Usuarios</h2>
+    <h2 *ngIf="edicion" class="text-2xl font-bold font-sans text-gray-800 py-4">Edición de Usuarios</h2>
+    <form [formGroup]="form">
+
+      <div *ngIf="edicion">
+          <label  class="text-sm font-medium text-gray-700">ID</label>
+            <input type="text" formControlName="hcodigo"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm 
+                     focus:outline-none focus:ring-2 focus:ring-gray-500" />
+      </div>
+
+      <div>
+        <label class="text-sm font-medium text-gray-700">Nombres</label>
+            <mat-error *ngIf="form.get('hnombres')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <input type="text" formControlName="hnombres"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm 
+                     focus:outline-none focus:ring-2 focus:ring-gray-500" />
+            <mat-error *ngIf="form.get('hnombres')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Nombre inválido...
+            </mat-error>
+      </div>
+
+
+      <div>
+
+        <label class="text-sm font-medium text-gray-700">Apellidos</label>
+            <mat-error *ngIf="form.get('hapellidos')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <input type="text" formControlName="hapellidos"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm 
+                     focus:outline-none focus:ring-2 focus:ring-gray-500" />
+                     <mat-error *ngIf="form.get('hapellidos')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Apellido inválido...
+            </mat-error>
+
+      </div>
+
+    
+
+      <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm font-medium text-gray-700">DNI</label>
+              <mat-error *ngIf="form.get('hdni')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <input type="text" maxlength="8" formControlName="hdni"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm
+                       focus:outline-none focus:ring-2 focus:ring-gray-500" />
+                       <mat-error *ngIf="form.get('hdni')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            DNI inválido...
+            </mat-error>
+                       
+            </div>
+
+            <div>
+              <label class="text-sm font-medium text-gray-700">Fecha Nac.</label>
+              <mat-error *ngIf="form.get('hfecha_nacimiento')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <input type="date" formControlName="hfecha_nacimiento"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm
+                       focus:outline-none focus:ring-2 focus:ring-gray-500" />
+                       <mat-error *ngIf="form.get('hfecha_nacimiento')?.hasError('fechaInvalida')" class="font-sans text-sm font-medium text-red-700">
+                     La fecha no puede ser igual o mayor al día actual.
+                    </mat-error>
+
+                    <mat-error *ngIf="form.get('hfecha_nacimiento')?.hasError('menorDeEdad')" class="font-sans text-sm font-medium text-red-700">
+                     Debe tener al menos 18 años.
+                    </mat-error>
+            </div>
+          </div>
+
+
+      <!-- Estado Civil -->
+          <div>
+            <label class="text-sm font-medium text-gray-700">Estado Civil</label>
+            <mat-error *ngIf="form.get('hestado_civil')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <select formControlName="hestado_civil"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm">
+              <option value="" disabled selected>Seleccione</option>
+              <option *ngFor="let e of listaEstadoCivil" [value]="e.value">
+                {{ e.viewValue }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Ingreso Mensual -->
+          <div>
+            <label class="text-sm font-medium text-gray-700">Ingreso mensual (S/.)</label>
+            <mat-error *ngIf="form.get('hingreso')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <input type="text" formControlName="hingreso"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm" />
+              <mat-error *ngIf="form.get('hingreso')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Solo números...
+            </mat-error>
+          </div>
+
+          <!-- Tel + Correo -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm font-medium text-gray-700">Teléfono</label>
+              <mat-error *ngIf="form.get('htelefono')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <input type="text" formControlName="htelefono"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm" />
+                <mat-error *ngIf="form.get('htelefono')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Telefono inválido...
+            </mat-error>
+            </div>
+
+            <div>
+              <label class="text-sm font-medium text-gray-700">Correo</label>
+              <mat-error *ngIf="form.get('hcorreo')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <input type="email" formControlName="hcorreo"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm" />
+                <mat-error *ngIf="form.get('hcorreo')?.hasError('email')" class="font-sans text-sm font-medium text-red-700">
+            Correo inválido...
+            </mat-error>
+            </div>
+          </div>
+
+          <!-- Dirección -->
+          <div>
+            <label class="text-sm font-medium text-gray-700">Dirección</label>
+            <mat-error *ngIf="form.get('hdireccion')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <input type="text" formControlName="hdireccion"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm" />
+          </div>
+
+          <!-- Distrito + Provincia -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm font-medium text-gray-700">Distrito</label>
+              <mat-error *ngIf="form.get('hdistrito')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <select formControlName="hdistrito"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm">
+                <option value="" disabled selected>Seleccione</option>
+                <option *ngFor="let d of listaDistritos" [value]="d.value">{{ d.viewValue }}</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-sm font-medium text-gray-700">Provincia</label>
+              <mat-error *ngIf="form.get('hprovincia')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <select formControlName="hprovincia"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm">
+                <option value="" disabled selected>Seleccione</option>
+                <option *ngFor="let p of listaProvincias" [value]="p.value">{{ p.viewValue }}</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Username -->
+          <div>
+            <label class="text-sm font-medium text-gray-700">Username</label>
+            <mat-error *ngIf="form.get('husername')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <input type="text" formControlName="husername"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm" />
+              
+          </div>
+
+          <!-- Password con mostrar/ocultar -->
+          <div>
+            <label class="text-sm font-medium text-gray-700">Password</label>
+            <mat-error *ngIf="form.get('hpassword')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <div class="relative mt-1">
+              <input [type]="hide() ? 'password' : 'text'" formControlName="hpassword"
+                class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg text-sm pr-10" />
+
+              <button type="button" (click)="clickEvent($event)"
+                class="absolute right-3 top-3 text-gray-500">
+                
+
+                <svg *ngIf="hide()" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                </svg>
+
+
+
+                <svg *ngIf="!hide()" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+
+              </button>
+            </div>
+          </div>
+
+
+        <div>
+              <button (click)="onClose()"
+                    class="mt-5 tracking-wide font-semibold bg-red-400 text-white w-full py-4 rounded-lg hover:bg-red-600 
+                          transition-all duration-300 ease-in-out flex items-center justify-center">
+                    Cancelar
+                  </button>
+                <button (click)="insertar()"  ngSkipHydration
+                    class="mt-5 tracking-wide font-semibold bg-red-400 text-white w-full py-4 rounded-lg hover:bg-red-600 
+                          transition-all duration-300 ease-in-out flex items-center justify-center">
+                    Registrar
+                  </button>
+        </div>
+
+      
+    </form>
+  </div>
+</div>

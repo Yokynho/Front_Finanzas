@@ -1,0 +1,181 @@
+
+<!--<button mat-raised-button color="primary" (click)="openModal()">Registrar Usuario</button>
+-->
+<!-- Modal Popup -->
+<div class="modal-backdrop" (click)="onCloseModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h2 *ngIf="!edicion" class="text-2xl font-bold font-sans text-gray-800 py-4">Nuevo Inmbueble</h2>
+    <h2 *ngIf="edicion" class="text-2xl font-bold font-sans text-gray-800 py-4">Edición del Inmueble</h2>
+    
+    <form [formGroup]="form">
+
+
+      <div *ngIf="edicion">
+          <label  class="text-sm font-medium text-gray-700">ID</label>
+            <input type="text" formControlName="hcodigo"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm 
+                     focus:outline-none focus:ring-2 focus:ring-gray-500" />
+      </div>
+
+      <div>
+        <label class="text-sm font-medium text-gray-700">Descripcion</label>
+            <mat-error *ngIf="form.get('hdescripcion')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <input type="text" formControlName="hdescripcion"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm 
+                     focus:outline-none focus:ring-2 focus:ring-gray-500" />
+            <mat-error *ngIf="form.get('hdescripcion')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Descripcion inválido...
+            </mat-error>
+      </div>
+
+
+      <div>
+        <label class="text-sm font-medium text-gray-700">Direccion</label>
+            <mat-error *ngIf="form.get('hdireccion')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <input type="text" formControlName="hdireccion"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm 
+                     focus:outline-none focus:ring-2 focus:ring-gray-500" />
+            <mat-error *ngIf="form.get('hdireccion')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Direccion inválido...
+            </mat-error>
+      </div>
+
+
+      <div>
+            <label class="text-sm font-medium text-gray-700">Distrito</label>
+            <mat-error *ngIf="form.get('hdistrito')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <select formControlName="hdistrito"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm">
+              <option value="" disabled selected>Seleccione</option>
+              <option *ngFor="let e of listaDistritos" [value]="e.value">
+                {{ e.viewValue }}
+              </option>
+            </select>
+          </div>
+
+      
+
+
+      <div>
+            <label class="text-sm font-medium text-gray-700">Provincia</label>
+            <mat-error *ngIf="form.get('hprovincia')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <select formControlName="hprovincia"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm">
+              <option value="" disabled selected>Seleccione</option>
+              <option *ngFor="let e of listaProvincias" [value]="e.value">
+                {{ e.viewValue }}
+              </option>
+            </select>
+          </div>
+
+      
+
+      <div>
+            <label class="text-sm font-medium text-gray-700">Precio de Venta (S/.)</label>
+            <mat-error *ngIf="form.get('hprecio_venta')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <input type="text" formControlName="hprecio_venta"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm" />
+              <mat-error *ngIf="form.get('hprecio_venta')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Solo números...
+            </mat-error>
+          </div>
+
+
+
+      <div>
+            <label class="text-sm font-medium text-gray-700">Area m2</label>
+            <mat-error *ngIf="form.get('harea_construida')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <input type="text" formControlName="harea_construida"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm" />
+              <mat-error *ngIf="form.get('harea_construida')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Solo números...
+            </mat-error>
+          </div>
+
+
+      <div>
+        <div>
+              <label class="text-sm font-medium text-gray-700">N. Habitaciones</label>
+              <mat-error *ngIf="form.get('hn_habitaciones')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <input type="text" maxlength="8" formControlName="hn_habitaciones"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm
+                       focus:outline-none focus:ring-2 focus:ring-gray-500" />
+                       <mat-error *ngIf="form.get('hn_habitaciones')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Solo números...
+            </mat-error>
+                       
+            </div>
+
+            <div>
+              <label class="text-sm font-medium text-gray-700">N. Baños</label>
+              <mat-error *ngIf="form.get('hn_banios')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <input type="text" maxlength="8" formControlName="hn_banios"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm
+                       focus:outline-none focus:ring-2 focus:ring-gray-500" />
+                       <mat-error *ngIf="form.get('hn_banios')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Solo números...
+            </mat-error>
+                       
+            </div>
+
+
+      </div>
+
+      <div>
+            <label class="text-sm font-medium text-gray-700">Tipo de Vivienda</label>
+            <mat-error *ngIf="form.get('htipovivienda')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <select formControlName="htipovivienda"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm">
+              <option value="" disabled selected>Seleccione</option>
+              <option *ngFor="let e of listaTipoVivienda" [value]="e.value">
+                {{ e.viewValue }}
+              </option>
+            </select>
+          </div>
+    
+
+      <p class="py-6">
+        <mat-slide-toggle 
+            formControlName="hvis" 
+            aria-label="Aplica a VIS"
+            class="toggle-verde">
+          Vivienda Sostenible
+        </mat-slide-toggle>
+      </p>
+      
+       
+
+      <div class="flex gap-3">
+              <button (click)="onCloseModal()"
+                    class="mt-5 tracking-wide font-semibold bg-red-400 text-white w-full py-4 rounded-lg hover:bg-red-600 
+                          transition-all duration-300 ease-in-out flex items-center justify-center">
+                    Cancelar
+                  </button>
+                <button (click)="insertar()"  ngSkipHydration
+                    class="mt-5 tracking-wide font-semibold bg-red-400 text-white w-full py-4 rounded-lg hover:bg-red-600 
+                          transition-all duration-300 ease-in-out flex items-center justify-center">
+                    Registrar
+                  </button>
+        </div>
+    </form>
+  </div>
+</div>
+

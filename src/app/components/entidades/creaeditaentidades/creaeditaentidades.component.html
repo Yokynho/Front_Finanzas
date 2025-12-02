@@ -1,0 +1,119 @@
+<div class="modal-backdrop" (click)="onCloseModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h2 *ngIf="!edicion" class="text-2xl font-bold font-sans text-gray-800 py-2">Nueva Entidad Financiera</h2>
+    <h2 *ngIf="edicion" class="text-2xl font-bold font-sans text-gray-800 py-2">Edición de la Entidad Financiera</h2>
+    <p class="font-sans text-sm text-gray-500 mt-1 py-4">Las tasas ya estan predefinidas segun la entidad creada - fuente: Fondo Mivivienda</p>
+    <form [formGroup]="form">
+
+
+      <div *ngIf="edicion">
+          <label  class="text-sm font-medium text-gray-700">ID</label>
+            <input type="text" formControlName="hcodigo"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm 
+                     focus:outline-none focus:ring-2 focus:ring-gray-500" />
+      </div>
+
+      <div>
+            <label class="text-sm font-medium text-gray-700">Nombre de la Entidad</label>
+            <mat-error *ngIf="form.get('hnombre')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <select formControlName="hnombre"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm">
+              <option value="" disabled selected>Seleccione</option>
+              <option *ngFor="let e of listaEntidadFinanciera" [value]="e.value">
+                {{ e.viewValue }}
+              </option>
+            </select>
+          </div>
+
+      
+
+
+      <div>
+              <label class="text-sm font-medium text-gray-700">Plazo Maximo para el Plan de Pagos (en AÑOS)</label>
+              <mat-error *ngIf="form.get('hplazo')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <input type="text" maxlength="8" formControlName="hplazo"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm
+                       focus:outline-none focus:ring-2 focus:ring-gray-500" />
+                       <mat-error *ngIf="form.get('hplazo')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Solo números enteros...
+            </mat-error>
+            <mat-error *ngIf="form.get('hplazo')?.hasError('min')" class="font-sans text-sm font-medium text-red-700">
+            5 años es lo mínimo...
+            </mat-error>
+            <mat-error *ngIf="form.get('hplazo')?.hasError('max')" class="font-sans text-sm font-medium text-red-700">
+            25 años es lo máximo...
+            </mat-error>
+                       
+            </div>
+
+      
+
+  
+
+      <div>
+        <label class="text-sm font-medium text-gray-700">Contacto</label>
+            <mat-error *ngIf="form.get('hcontacto')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+            <input type="text" formControlName="hcontacto"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm 
+                     focus:outline-none focus:ring-2 focus:ring-gray-500" />
+            <mat-error *ngIf="form.get('hcontacto')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Contacto inválido...
+            </mat-error>
+      </div>
+
+
+
+      <div>
+              <label class="text-sm font-medium text-gray-700">Periodo de Gracia Maxima (en MESES)</label>
+              <mat-error *ngIf="form.get('hperiodo')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <input type="text" maxlength="8" formControlName="hperiodo"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm
+                       focus:outline-none focus:ring-2 focus:ring-gray-500" />
+                       <mat-error *ngIf="form.get('hperiodo')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Solo números enteros...
+            </mat-error>
+                       
+            </div>
+
+
+      <div>
+              <label class="text-sm font-medium text-gray-700">Cuota Inicial Minima (en %)</label>
+              <mat-error *ngIf="form.get('hcuota')?.hasError('required')" class="font-sans text-sm font-medium text-red-700">
+            *
+            </mat-error>
+              <input type="text" maxlength="8" formControlName="hcuota"
+                class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm
+                       focus:outline-none focus:ring-2 focus:ring-gray-500" />
+                       <mat-error *ngIf="form.get('hcuota')?.hasError('pattern')" class="font-sans text-sm font-medium text-red-700">
+            Numero inválido...
+            </mat-error>
+            <mat-error *ngIf="form.get('hcuota')?.hasError('min')" class="font-sans text-sm font-medium text-red-700">
+            La cuota inicial minima es de 7.5%...
+            </mat-error>
+                       
+            </div>
+       
+
+      <div class="flex gap-3">
+              <button (click)="onCloseModal()"
+                    class="mt-5 tracking-wide font-semibold bg-red-400 text-white w-full py-4 rounded-lg hover:bg-red-600 
+                          transition-all duration-300 ease-in-out flex items-center justify-center">
+                    Cancelar
+                  </button>
+                <button (click)="insertar()"  ngSkipHydration
+                    class="mt-5 tracking-wide font-semibold bg-red-400 text-white w-full py-4 rounded-lg hover:bg-red-600 
+                          transition-all duration-300 ease-in-out flex items-center justify-center">
+                    Registrar
+                  </button>
+        </div>
+    </form>
+  </div>
+</div>

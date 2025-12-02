@@ -1,0 +1,138 @@
+<div class="min-h-screen bg-gray-100 flex justify-center items-center relative overflow-hidden font-sans">
+
+  <!-- Fondo degradado -->
+  <div class="min-h-screen bg-gray-100"></div>
+
+  <div class="relative z-10 max-w-screen-xl w-full bg-white shadow-xl sm:rounded-2xl flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- Panel izquierdo -->
+    <div class="lg:w-1/2 p-10 flex flex-col justify-center text-black bg-transparent flex items-center">
+      <h1 class="text-4xl font-bold mb-4 text-gray-700">Bienvenido de vuelta!</h1>
+      <img src="assets/Imagen1.jpg" alt="Logo MiVivienda" class="w-200 mx-auto">
+      <div>
+
+      </div>
+      <p class="opacity-80 text-sm text-gray-700 text-center mt-4">
+        Encuentra tu hogar ideal, simula tu crédito y accede a los beneficios del Fondo MiVivienda, Techo Propio y programas VIS.
+      </p>
+    </div>
+
+    <!-- Panel derecho (Formulario) -->
+    <div class="lg:w-1/2 bg-white p-12 flex items-center justify-center">
+      <div class="w-full max-w-md">
+
+        <!-- Logo -->
+        <div class="text-center mb-6 ">
+          <img  src="assets/Logo3.png" alt="Logo MiPlanVivienda" class="w-28 mx-auto">
+          <h3 class="text-3xl font-bold text-gray-700 mt-3">MiPlanVivienda</h3>
+          <p class="text-gray-500 text-sm ">Sistema de Gestión Inmobiliaria</p>
+        </div>
+
+        <!-- Formulario -->
+        <div class="space-y-5">
+
+          <!-- Usuario -->
+          <div>
+            <label class="text-sm font-medium text-gray-700 ">Usuario
+              <span class="font-sans text-sm font-medium text-red-700">*</span>
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="username"
+              placeholder="Ingresa tu usuario"
+              class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-500"
+            />
+          </div>
+
+          <!-- Contraseña -->
+          <div>
+              <label class="text-sm font-medium text-gray-700">Contraseña
+                <span class="font-sans text-sm font-medium text-red-700">*</span>
+              </label>
+
+              <!-- Contenedor relativo -->
+              <div class="relative">
+                <input
+                  type="{{ hide() ? 'password' : 'text' }}"
+                  [(ngModel)]="password"
+                  placeholder="Ingresa tu contraseña"
+                  class="w-full px-4 py-3 mt-1 bg-gray-100 border border-gray-300 rounded-lg text-sm 
+                        focus:outline-none focus:ring-2 focus:ring-gray-500 pr-12"
+                />
+
+                <!-- Botón mostrar/ocultar -->
+                <button 
+                  type="button" 
+                  (click)="clickEvent($event)"
+                  class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-600"
+                  tabindex="-1">
+
+                  <!-- OJO ABIERTO -->
+                  <svg *ngIf="hide()" xmlns="http://www.w3.org/2000/svg" fill="none" 
+                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 
+                      12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 
+                      0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 
+                      0-8.573-3.007-9.963-7.178Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                  </svg>
+
+                  <!-- OJO CERRADO -->
+                  <svg *ngIf="!hide()" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 
+                      7.244 19.5 12 19.5c.993 0 1.953-.138 
+                      2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 
+                      0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 
+                      5.774M6.228 6.228 3 3m3.228 3.228 
+                      3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 
+                      0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                  </svg>
+
+                </button>
+              </div>
+            </div>
+
+
+          <!-- Botón login -->
+          <button
+            type="button" 
+            (click)="login()"
+            class="mt-5 tracking-wide font-semibold bg-red-400 text-white w-full py-4 rounded-lg hover:bg-red-600 transition-all duration-300 ease-in-out flex items-center justify-center focus:shadow-outline focus:outline-none">
+            Iniciar Sesión
+          </button>
+
+          <!-- Separador -->
+          <div class="flex items-center gap-3 text-gray-400">
+            <span class="flex-1 h-px bg-gray-200"></span> o
+            <span class="flex-1 h-px bg-gray-200"></span>
+          </div>
+
+          <!-- Registrarse -->
+          <a [routerLink]="['/register']">
+            <button class="mt-5 tracking-wide font-semibold bg-red-400 text-white w-full py-4 rounded-lg hover:bg-red-600 transition-all duration-300 ease-in-out flex items-center justify-center focus:shadow-outline focus:outline-none">
+                            <svg class="w-6 h-6 -ml-2" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                                <circle cx="8.5" cy="7" r="4" />
+                                <path d="M20 8v6M23 11h-6" />
+                            </svg>
+              Registrarse
+            </button>
+          </a>
+
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-gray-400 text-xs mt-6">
+          © 2025 - Elaborado por Jorge - Kim - Rafael
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</div>

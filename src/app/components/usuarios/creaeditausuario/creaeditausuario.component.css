@@ -1,0 +1,39 @@
+/* Fondo oscuro detrás del popup */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* el listado sigue visible detrás */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Caja del popup */
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 550px;
+  max-height: 90vh; /* IMPORTANTE: controla cuánto mide */
+  padding: 20px;
+  border-radius: 12px;
+  overflow-y: auto; /* === SCROLL VERTICAL === */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Barra de scroll más elegante */
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: #b5b5b5;
+  border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}

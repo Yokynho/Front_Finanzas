@@ -1,0 +1,286 @@
+<div class="p-6 bg-white shadow-lg rounded-2xl font-sans">
+
+  <!-- TÍTULO -->
+  <h1 class="text-2xl font-bold text-gray-800 mb-1">Indicadores de Rentabilidad</h1>
+  <p class="text-sm text-gray-500 mt-1">En créditos Mivivienda se suele usar un COK de 8-10% Puede ajustarse según el análisis.</p>
+  
+
+  <!-- Métricas: VAN / TIR / TCEA -->
+  <div *ngIf="!loading" class="grid grid-cols-1 sm:grid-cols-4 py-4 gap-4 mb-6">
+
+
+
+	<div class="flex items-center bg-gray-100  rounded-lg overflow-hidden shadow">
+	<!-- Ícono o color lateral -->
+	<div class="p-4 bg-yellow-500">
+		<!-- Puedes cambiar el ícono si quieres -->
+		<svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white" fill="none"
+		viewBox="0 0 24 24" stroke="currentColor">
+		<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+			d="M2.25 6 9 12.75l4.286-4.286a11.948 11.948 0 0 1 4.306 6.43l.776 2.898m0 0 3.182-5.511m-3.182 5.51-5.511-3.181" />
+		</svg>
+
+
+	</div>
+
+	<!-- Contenido -->
+	<div class="px-4 py-2 text-gray-700">
+		<h3 class="text-sm tracking-wider font-semibold">Tasa de Descuento (COK)</h3>
+		<p class="text-3xl font-bold">
+		8% TEA
+		</p>
+	</div>
+	</div>
+
+	
+    <div class="flex items-center bg-gray-100  rounded-lg overflow-hidden shadow">
+	<!-- Ícono o color lateral -->
+	<div class="p-4 bg-red-700">
+		<!-- Puedes cambiar el ícono si quieres -->
+		<svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white" fill="none"
+		viewBox="0 0 24 24" stroke="currentColor">
+		<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+			d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+		</svg>
+
+	</div>
+
+	<!-- Contenido -->
+	<div class="px-4 py-2 text-gray-700">
+		<h3 class="text-sm tracking-wider font-semibold">VAN</h3>
+		<p class="text-3xl font-bold">
+		{{ van !== null ? formatNumber(van) : '-' }}
+		</p>
+	</div>
+	</div>
+
+
+    
+
+
+	<div class="flex items-center bg-gray-100  rounded-lg overflow-hidden shadow">
+	<!-- Ícono o color lateral -->
+	<div class="p-4 bg-blue-500">
+		<!-- Puedes cambiar el ícono si quieres -->
+		<svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white" fill="none"
+		viewBox="0 0 24 24" stroke="currentColor">
+		<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+			d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+		</svg>
+
+	</div>
+
+	<!-- Contenido -->
+	<div class="px-4 py-2 text-gray-700">
+		<h3 class="text-sm tracking-wider font-semibold">TIR</h3>
+		<p class="text-3xl font-bold">
+		{{ tir !== null ? (tir | number:'1.2-2') + '%' : '-' }}
+		</p>
+	</div>
+	</div>
+
+
+
+
+
+
+	<div class="flex items-center bg-gray-100  rounded-lg overflow-hidden shadow">
+	<!-- Ícono o color lateral -->
+	<div class="p-4 bg-green-700">
+		<!-- Puedes cambiar el ícono si quieres -->
+		<svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white" fill="none"
+		viewBox="0 0 24 24" stroke="currentColor">
+		<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+			d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
+		</svg>
+
+		
+
+
+	</div>
+
+	<!-- Contenido -->
+	<div class="px-4 py-2 text-gray-700">
+		<h3 class="text-sm tracking-wider font-semibold">TCEA</h3>
+		<p class="text-3xl font-bold">
+		{{ tcea !== null ? (tcea | number:'1.2-2') + '%' : '-' }}
+		</p>
+	</div>
+	</div>
+
+
+
+  </div>
+
+  <!-- Spinner -->
+  <div *ngIf="loading" class="flex justify-center py-10">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <!-- Sin cuotas -->
+  <p *ngIf="!loading && cuotas.length === 0" class="text-gray-500 text-center py-6">
+    No se encontraron cuotas para la simulación.
+  </p>
+
+  <!-- TABLA DE CUOTAS -->
+  <div *ngIf="!loading && cuotas.length" class="overflow-x-auto rounded-xl shadow mt-4">
+
+    <div class="w-full bg-gray-50 py-4 font-sans max-w-7xl mx-auto">
+
+  
+
+  <div class="bg-white rounded-xl  shadow p-6 mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 ">
+    <div>
+    <h1 class="text-2xl font-bold text-gray-800" >Plan de Pagos - Método Francés</h1>
+    <p class="text-sm text-gray-500 mt-1">Tabla generada según la simulación seleccionada.</p>
+    </div>
+    
+
+    <div>
+      <button 
+        (click)="openBonosModal()"
+        class="inline-flex items-center gap-2 bg-zinc-600 hover:bg-zinc-800 text-white text-sm font-medium px-4 py-2 rounded-lg shadow">
+        Ver Bonos Aplicados
+      </button>
+    </div>
+
+    </div>
+
+  <div class="bg-white rounded-xl shadow w-full overflow-x-auto">
+    <table class="table-auto min-w-full divide-y divide-gray-200 text-sm">
+      
+      <!-- HEADER -->
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="px-6 py-3 text-center font-bold text-gray-600 uppercase">N° Mes</th>
+          <th class="px-6 py-3 text-center font-bold text-gray-600 uppercase">TEA</th>
+          <th class="px-6 py-3 text-center font-bold text-gray-600 uppercase">TEM</th>
+          <th class="px-6 py-3 text-center font-bold text-gray-600 uppercase">Plazo de Gracia</th>
+          <th class="px-6 py-3 text-center font-bold text-gray-600 uppercase">Saldo Inicial</th>
+          <th class="px-6 py-3 text-center font-bold text-gray-600 uppercase">Interés</th>
+          <th class="px-6 py-3 text-center font-bold text-gray-600 uppercase">Cuota</th>
+          <th class="px-6 py-3 text-center font-bold text-gray-600 uppercase">Amortización</th>
+          <th class="px-6 py-3 text-center font-bold text-gray-600 uppercase">Saldo Final</th>
+          <th class="px-6 py-3 text-center font-bold text-gray-600 uppercase">Flujo</th>
+        </tr>
+      </thead>
+
+      <!-- BODY -->
+      <tbody class="bg-white divide-y divide-gray-200">
+
+        <tr *ngFor="let row of cuotas" class="hover:bg-gray-50 transition">
+          
+          <!-- MES -->
+          <td class="px-6 py-3 text-center font-bold text-gray-700">
+            {{ row.numeroCuota }}
+          </td>
+
+          <!-- TEA -->
+          <td class="px-6 py-3 text-center font-semibold text-gray-700">
+            {{ creditTea !== null ? (creditTea + '%') : '-' }}
+          </td>
+
+          <!-- TEM -->
+          <td class="px-6 py-3 font-semibold text-center text-gray-700">
+            {{ row.tep }}%
+          </td>
+
+          
+
+		  <td class="px-6 py-4 whitespace-nowrap text-sm text-center">
+			<span
+				class="px-2 py-0.5 rounded font-semibold"
+				[ngClass]="{
+				'text-blue-700 bg-blue-100': row.plazo_gracia === 'P',
+				'text-green-700 bg-green-100': row.plazo_gracia === 'T',
+				'text-gray-700 bg-gray-200': row.plazo_gracia === 'S'
+				}"
+			>
+				{{ row.plazo_gracia }}
+			</span>
+			</td>
+
+          <!-- SALDO INICIAL -->
+          <td class="px-6 py-3 text-center font-semibold text-blue-700">
+            {{ formatNumber(row.saldo_inicial) }}
+          </td>
+
+          <!-- INTERES -->
+          <td class="px-6 py-3 text-center font-semibold text-red-700">
+            {{ formatNumber(row.interes) }}
+          </td>
+
+          <!-- CUOTA -->
+          <td class="px-6 py-3 text-center text-gray-700">
+			<span class="px-2 py-0.5 rounded font-semibold text-red-700 bg-red-100">
+				{{ formatNumber(row.cuota) }}
+			</span>
+          </td>
+
+          <!-- AMORTIZACION -->
+          <td class="px-6 py-3 text-center font-semibold text-green-700">
+            {{ formatNumber(row.amortizacion) }}
+          </td>
+
+          <!-- SALDO FINAL -->
+          <td class="px-6 py-3 text-center font-semibold text-blue-700">
+            {{ formatNumber(row.saldo_final) }}
+          </td>
+
+          <!-- FLUJO -->
+          <td class="px-6 py-3 text-center font-semibold text-gray-700">
+            {{ formatNumber(row.flujo) }}
+          </td>
+
+        </tr>
+
+      </tbody>
+    </table>
+
+
+
+
+  </div>
+
+</div>
+
+
+<!-- MODAL DE BONOS APLICADOS -->
+<div *ngIf="showBonosModal" 
+     class="fixed inset-0 bg-opacity-40 flex items-center justify-center z-50">
+
+  <div class="bg-zinc-600 w-96 p-6 rounded-xl shadow-xl relative pointer-events-auto">
+
+    <h2 class="text-xl font-bold text-white mb-4">Bonos Aplicados</h2>
+
+    <div *ngIf="bonosAplicados.length > 0; else noBonos">
+      <ul class="space-y-2">
+        <li *ngFor="let bono of bonosAplicados"
+            class="bg-green-100 text-green-700 px-3 py-1 rounded font-semibold">
+          ✔ {{ bono }}
+        </li>
+      </ul>
+    </div>
+
+    <ng-template #noBonos>
+      <p class="text-gray-600">Este crédito no aplica a ningún bono Mivivienda.</p>
+    </ng-template>
+
+    <button 
+      (click)="closeBonosModal()"
+      class="mt-6 bg-red-400 hover:bg-gray-900 font-bold text-white px-4 py-2 rounded-lg w-full">
+      Cerrar
+    </button>
+  </div>
+</div>
+
+
+  </div>
+
+  <div>
+      <button 
+       (click)="back()"
+      class="inline-flex items-center gap-2 bg-zinc-600 hover:bg-zinc-800 text-white text-sm font-medium px-4 py-2 rounded-lg shadow">Volver</button>
+    </div>
+
+</div>
